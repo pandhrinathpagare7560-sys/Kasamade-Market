@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कसमादे मार्केट (Kasmade Market) — शेतकरी मालक ॲप</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --surface-alt: #eef4ea;
+      --primary: #1b5e20;
+      --primary-dark: #103d14;
+      --primary-light: #e8f5e9;
+      --accent: #e65100;
+      --accent-light: #fff3e0;
+      --text: #182219;
+      --muted: #556457;
+      --border: #d7e2d5;
+      --success: #1e7e34;
+      --warn: #b26a00;
+      --danger: #b71c1c;
+      --shadow: 0 4px 16px rgba(16, 61, 20, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .owner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #dcedc8;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: #e8f5e9;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .role-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .cart-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-btn:hover {
+      background: #c84600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    .banner-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+    }
+
+    .banner-strip strong {
+      color: var(--primary-dark);
+    }
+
+    /* Section & Cards */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Live Market Rates */
+    .live-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: #c64500;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger {
+      background: #fdecea;
+      color: var(--danger);
+      border-color: #f5c6cb;
+    }
+
+    .btn-success {
+      background: #e8f5e9;
+      color: var(--success);
+      border-color: #c8e6c9;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .rate-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .rate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .rate-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .rate-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+
+    .delta-up {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .delta-down {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .delta-flat {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .live-log {
+      margin-top: 10px;
+      background: #fafcf9;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    /* Filter Bar */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(27, 94, 32, 0.25);
+      border-color: var(--primary);
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Catalog Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .product-card.disabled-item {
+      opacity: 0.6;
+      background: #f6f7f6;
+    }
+
+    .prod-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tag-market {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .prod-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .prod-shop {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .price-box {
+      background: #f9fbf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .price-row-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .sell-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .mrp-strike {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 0.82rem;
+    }
+
+    .save-pill {
+      background: #e8f5e9;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .market-rate-line {
+      font-size: 0.8rem;
+      color: #334235;
+      border-top: 1px dashed var(--border);
+      padding-top: 4px;
+      margin-top: 4px;
+    }
+
+    .prod-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .prod-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Sub-navigation tabs inside sections */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Tables & Lists */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .st-new { background: #fff3e0; color: var(--accent); }
+    .st-prep { background: #e3f2fd; color: #0d47a1; }
+    .st-ship { background: #ede7f6; color: #4527a0; }
+    .st-done { background: #e8f5e9; color: var(--success); }
+    .st-pend { background: #fff8e1; color: var(--warn); }
+    .st-rej { background: #fdecea; color: var(--danger); }
+
+    /* KYC & Profile */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .avatar-preview {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      overflow: hidden;
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Export / Farm Produce Dispatch */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .checklist-box {
+      background: #f9fbf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: auto;
+    }
+
+    .summary-box {
+      background: var(--primary-light);
+      border: 1px solid #c8e6c9;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-x {
+      border: none;
+      background: #f0f3f0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .note-box {
+      background: #fffde7;
+      border: 1px solid #fff59d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #4e4600;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .brand-title { font-size: 1.15rem; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .header-actions { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-title">🌾 कसमादे मार्केट (Kasmade Market)</div>
+        <div class="owner-badge">👨‍🌾 शेतकरी मालक: कुमार</div>
+        <div class="brand-sub">पाटणे • सटाणा • मालेगाव • देवळा • कळवण — स्थानिक बाजार, ऑर्डर समन्वय व जगभरात शेतमाल पाठवण्याची सुविधा</div>
+      </div>
+      <div class="header-actions">
+        <div class="role-switch" role="tablist" aria-label="भूमिका निवडा">
+          <button class="role-btn active" data-role="customer" onclick="switchRole('customer')">ग्राहक</button>
+          <button class="role-btn" data-role="shopkeeper" onclick="switchRole('shopkeeper')">दुकानदार</button>
+          <button class="role-btn" data-role="admin" onclick="switchRole('admin')">ॲडमिन (कुमार)</button>
+        </div>
+        <button class="cart-btn" onclick="openCartModal()">
+          🛒 कार्ट (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="banner-strip">
+      <div>
+        <strong>कार्यपद्धती:</strong> शेतकरी मालक <strong>कुमार</strong> ऑर्डर व विक्रीचा समन्वय पाहतात, <strong>स्थानिक दुकानदार</strong> डिलिव्हरी करतात, आणि शेतकरी आपला माल <strong>स्थानिक, देशांतर्गत किंवा जगभरात</strong> पाठवू शकतात.
+      </div>
+      <div id="kycStatusBanner"></div>
+    </div>
+
+    <!-- ================= CUSTOMER SECTION ================= -->
+    <section id="sec-customer" class="section active">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-ctab="market" onclick="switchCustomerTab('market')">बाजारपेठ व वस्तू</button>
+        <button class="subtab-btn" data-ctab="export" onclick="switchCustomerTab('export')">🌍 शेतमाल पाठवा (जगभरात व स्थानिक)</button>
+        <button class="subtab-btn" data-ctab="orders" onclick="switchCustomerTab('orders')">माझ्या ऑर्डर्स व शिपमेंट्स</button>
+        <button class="subtab-btn" data-ctab="profile" onclick="switchCustomerTab('profile')">प्रोफाइल, फोटो व KYC</button>
+      </div>
+
+      <!-- Customer Tab 1: Market & Catalog -->
+      <div id="ctab-market">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 लाईव्ह बाजार भाव (APMC / कसमादे परिसर)</div>
+            <div class="live-controls">
+              <select id="rateMarketFilter" style="width:auto;" onchange="renderMarketRates()">
+                <option value="ALL">सर्व बाजार</option>
+                <option value="पाटणे">पाटणे</option>
+                <option value="सटाणा">सटाणा</option>
+                <option value="मालेगाव">मालेगाव</option>
+                <option value="देवळा">देवळा</option>
+                <option value="कळवण">कळवण</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="refreshMarketRates(false)">🔄 आत्ता लाईव्ह अपडेट करा</button>
+              <button class="btn btn-sm" id="autoLiveBtn" onclick="toggleAutoLive()">⏱️ ऑटो-लाईव्ह: बंद</button>
+            </div>
+          </div>
+          <div id="ratesGrid" class="rates-grid"></div>
+          <div id="liveLog" class="live-log"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛍️ स्थानिक वस्तू व शेतमाल यादी</div>
+            <span id="catalogCountLabel" style="font-size:0.84rem;color:var(--muted);font-weight:700;"></span>
+          </div>
+          <div class="filter-grid">
+            <div>
+              <label for="searchInput">नावाने किंवा दुकानाने शोधा</label>
+              <input type="text" id="searchInput" placeholder="उदा. कांदा, द्राक्षे, डाळिंब, बाजरी, साखर..." oninput="renderCatalog()" />
+            </div>
+            <div>
+              <label for="categoryFilter">विभाग (Category)</label>
+              <select id="categoryFilter" onchange="renderCatalog()">
+                <option value="ALL">सर्व विभाग</option>
+                <option value="भाजीपाला व शेतमाल">भाजीपाला व शेतमाल</option>
+                <option value="किराणा व धान्य">किराणा व धान्य</option>
+                <option value="कपडे">कपडे</option>
+                <option value="इलेक्ट्रॉनिक्स">इलेक्ट्रॉनिक्स</option>
+                <option value="स्थानिक सेवा">स्थानिक सेवा</option>
+              </select>
+            </div>
+            <div>
+              <label for="marketFilter">बाजार / गाव</label>
+              <select id="marketFilter" onchange="renderCatalog()">
+                <option value="ALL">सर्व गावे / बाजार</option>
+                <option value="पाटणे">पाटणे</option>
+                <option value="सटाणा">सटाणा</option>
+                <option value="मालेगाव">मालेगाव</option>
+                <option value="देवळा">देवळा</option>
+                <option value="कळवण">कळवण</option>
+              </select>
+            </div>
+          </div>
+          <div id="catalogGrid" class="products-grid"></div>
+        </div>
+      </div>
+
+      <!-- Customer Tab 2: Global & Local Farm Produce Dispatch -->
+      <div id="ctab-export" style="display:none;">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🌍 शेतमाल पाठवा — स्थानिक, देशांतर्गत किंवा जगभरात</div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+              कसमादेतील शेतकरी आपला शेतमाल थेट <strong>स्थानिक बाजार/ग्राहक</strong>, <strong>देशांतर्गत शहर</strong> किंवा <strong>जगभरातील कोणत्याही देशात</strong> पाठवण्याची विनंती येथे नोंदवू शकतात. शेतकरी मालक <strong>कुमार</strong> याचा समन्वय राहील.
+            </p>
+            <form id="exportForm" onsubmit="submitExportShipment(event)">
+              <div class="filter-grid" style="margin-bottom:10px;">
+                <div>
+                  <label>शेतमाल / पीक निवडा *</label>
+                  <select id="expCrop" onchange="updateExportEstimate()">
+                    <option value="कांदा (पाटणे/सटाणा प्रत)" data-rate="26">कांदा (पाटणे/सटाणा प्रत) — ₹26/किलो अंदाज</option>
+                    <option value="सटाणा द्राक्षे (ग्रेड A)" data-rate="85">सटाणा द्राक्षे (ग्रेड A) — ₹85/किलो अंदाज</option>
+                    <option value="डाळिंब (भगवा / आरक्ता)" data-rate="110">डाळिंब (भगवा / आरक्ता) — ₹110/किलो अंदाज</option>
+                    <option value="गावरान बाजरी व ज्वारी" data-rate="38">गावरान बाजरी व ज्वारी — ₹38/किलो अंदाज</option>
+                    <option value="हळद, मिरची व मसाले" data-rate="145">हळद, मिरची व मसाले — ₹145/किलो अंदाज</option>
+                  </select>
+                </div>
+                <div>
+                  <label>वजन (किलो मध्ये) *</label>
+                  <input type="number" id="expWeight" min="1" max="50000" value="50" required oninput="updateExportEstimate()" />
+                </div>
+              </div>
+
+              <div class="filter-grid" style="margin-bottom:10px;">
+                <div>
+                  <label>पाठवण्याची व्याप्ती *</label>
+                  <select id="expScope" onchange="toggleExportFields(); updateExportEstimate();">
+                    <option value="LOCAL">स्थानिक (कसमादे / पाटणे / सटाणा / मालेगाव)</option>
+                    <option value="DOMESTIC">देशांतर्गत (भारतातील इतर राज्य/शहर)</option>
+                    <option value="GLOBAL">आंतरराष्ट्रीय / जगभरात कुठेही</option>
+                  </select>
+                </div>
+                <div>
+                  <label>वाहतूक माध्यम *</label>
+                  <select id="expMode" onchange="updateExportEstimate()">
+                    <option value="स्थानिक दुकानदार / पिकअप">स्थानिक दुकानदार / पिकअप (₹6/किग्रॅ)</option>
+                    <option value="देशांतर्गत पार्सल / कोल्ड ट्रान्सपोर्ट">देशांतर्गत पार्सल / कोल्ड ट्रान्सपोर्ट (₹18/किग्रॅ)</option>
+                    <option value="एअर कार्गो / एक्सप्रेस निर्यात">एअर कार्गो / एक्सप्रेस निर्यात (₹140/किग्रॅ)</option>
+                    <option value="समुद्री कंटेनर / फ्रेट निर्यात">समुद्री कंटेनर / फ्रेट निर्यात (₹75/किग्रॅ)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="globalFields" style="display:none;background:#f4f9f4;padding:10px;border-radius:8px;margin-bottom:10px;border:1px solid var(--border);">
+                <div class="filter-grid" style="margin-bottom:0;">
+                  <div>
+                    <label>गंतव्य देश (Destination Country) *</label>
+                    <input type="text" id="expCountry" placeholder="उदा. UAE (दुबई), UK, Germany, Singapore, USA" />
+                  </div>
+                  <div>
+                    <label>शहर / बंदर / पोस्टल कोड *</label>
+                    <input type="text" id="expCityZip" placeholder="उदा. Dubai, Post 12345" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-grid" style="margin-bottom:10px;">
+                <div>
+                  <label>पाठवणाऱ्या शेतकऱ्याचे नाव *</label>
+                  <input type="text" id="expSenderName" required />
+                </div>
+                <div>
+                  <label>प्राप्तकर्ता / खरेदीदार / आयातदाराचे नाव *</label>
+                  <input type="text" id="expReceiverName" placeholder="नाव व संपर्क" required />
+                </div>
+              </div>
+
+              <div style="margin-bottom:10px;">
+                <label>पत्ता / डिलिव्हरी तपशील *</label>
+                <input type="text" id="expAddress" placeholder="गाव/शहर, रस्ता, पिनकोड व फोन नंबर" required />
+              </div>
+
+              <div class="checklist-box">
+                <div style="font-weight:800;font-size:0.84rem;margin-bottom:6px;color:var(--primary-dark);">पॅकिंग व निर्यात तपासणी (Checklist)</div>
+                <label class="check-item"><input type="checkbox" id="chkGrade" checked /> प्रतवारी (Grading) व स्वच्छता पूर्ण केली आहे</label>
+                <label class="check-item"><input type="checkbox" id="chkPack" checked /> सुरक्षित क्रेट/पुठ्ठा/पॅकिंग केले आहे</label>
+                <label class="check-item"><input type="checkbox" id="chkDoc" checked /> वजन पावती व KYC/निर्यात कागदपत्रे तयार आहेत</label>
+              </div>
+
+              <div id="exportEstimateBox" class="summary-box"></div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:12px;width:100%;justify-content:center;">
+                ✈️ शेतमाल पाठवण्याची विनंती नोंदवा
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📦 नोंदवलेली शेतमाल पाठवणी (Shipments)</div>
+            </div>
+            <div id="exportList"></div>
+            <div class="note-box">
+              <strong>महत्त्वाची माहिती:</strong> आंतरराष्ट्रीय/जगभरात शेतमाल पाठवताना संबंधित देशाचे आयात नियम, कस्टम क्लिअरन्स, फायटोसॅनिटरी प्रमाणपत्र आणि नाशवंत मालासाठी कोल्ड-चेन सुविधा प्रत्यक्ष शिपिंगच्या वेळी आवश्यक असतात. या नमुन्यामध्ये विनंती, खर्च अंदाज व स्थिती नोंदवली जाते.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Tab 3: Orders -->
+      <div id="ctab-orders" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧾 माझ्या ऑर्डर्स (समन्वय: कुमार • डिलिव्हरी: स्थानिक दुकानदार)</div>
+          </div>
+          <div id="customerOrdersList"></div>
+        </div>
+      </div>
+
+      <!-- Customer Tab 4: Profile & KYC -->
+      <div id="ctab-profile" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🪪 वापरकर्ता प्रोफाइल, फोटो व KYC पडताळणी</div>
+            <span id="profileKycBadge"></span>
+          </div>
+          <div class="profile-grid">
+            <div>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                <div class="avatar-preview" id="avatarPreview">👤</div>
+                <div>
+                  <label for="photoUpload">फोटो अपलोड करा (JPG/PNG)</label>
+                  <input type="file" id="photoUpload" accept="image/*" onchange="handlePhotoUpload(event)" />
+                  <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" onclick="setPresetAvatar('👨‍🌾')">शेतकरी फोटो</button>
+                    <button type="button" class="btn btn-sm" onclick="setPresetAvatar('🧑‍💼')">व्यापारी/ग्राहक</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:10px;">
+                <label for="profName">पूर्ण नाव *</label>
+                <input type="text" id="profName" />
+              </div>
+              <div style="margin-bottom:10px;">
+                <label for="profPhone">मोबाईल नंबर *</label>
+                <input type="text" id="profPhone" />
+              </div>
+              <div style="margin-bottom:10px;">
+                <label for="profVillage">गाव / बाजार</label>
+                <select id="profVillage">
+                  <option value="पाटणे">पाटणे</option>
+                  <option value="सटाणा">सटाणा</option>
+                  <option value="मालेगाव">मालेगाव</option>
+                  <option value="देवळा">देवळा</option>
+                  <option value="कळवण">कळवण</option>
+                </select>
+              </div>
+              <div style="margin-bottom:10px;">
+                <label for="profAddress">पूर्ण पत्ता</label>
+                <input type="text" id="profAddress" />
+              </div>
+            </div>
+
+            <div>
+              <div style="margin-bottom:10px;">
+                <label for="kycDocType">KYC कागदपत्राचा प्रकार</label>
+                <select id="kycDocType">
+                  <option value="आधार कार्ड (शेवटचे ४ अंक)">आधार कार्ड (शेवटचे ४ अंक)</option>
+                  <option value="पॅन कार्ड">पॅन कार्ड</option>
+                  <option value="७/१२ उतारा / शेतकरी ओळख">७/१२ उतारा / शेतकरी ओळख</option>
+                  <option value="दुकान / शॉप ॲक्ट परवाना">दुकान / शॉप ॲक्ट परवाना</option>
+                </select>
+              </div>
+              <div style="margin-bottom:10px;">
+                <label for="kycDocNum">कागदपत्र क्रमांक / संदर्भ *</label>
+                <input type="text" id="kycDocNum" placeholder="उदा. XXXX-XXXX-4821 किंवा MH-KM-109" />
+              </div>
+              <div style="margin-bottom:10px;">
+                <label for="kycDocFile">कागदपत्राचा फोटो/प्रत अपलोड करा</label>
+                <input type="file" id="kycDocFile" accept="image/*,.pdf" onchange="handleKycDocUpload(event)" />
+                <div id="kycDocFileName" style="font-size:0.78rem;color:var(--muted);margin-top:4px;"></div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveProfileAndKyc()" style="width:100%;justify-content:center;margin-top:8px;">
+                ✅ प्रोफाइल व KYC सबमिट करा
+              </button>
+              <div class="note-box">
+                <strong>सुरक्षा सूचना:</strong> हा नमुना ब्राउझरच्या स्थानिक मेमरीमध्ये (`localStorage`) चालतो. प्रत्यक्ष सार्वजनिक ॲपमध्ये संवेदनशील KYC कागदपत्रे सुरक्षित एन्क्रिप्टेड सर्व्हरवर ठेवणे गरजेचे असते.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOPKEEPER SECTION ================= -->
+    <section id="sec-shopkeeper" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏪 दुकानदार डॅशबोर्ड — वस्तू व स्थानिक डिलिव्हरी व्यवस्थापन</div>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
+          ग्राहकाच्या ऑर्डरचा समन्वय <strong>कुमार</strong> करतात आणि <strong>डिलिव्हरीची जबाबदारी दुकानदाराची</strong> असते. येथे नवीन वस्तू जोडा, दर अद्ययावत करा आणि ऑर्डरची डिलिव्हरी स्थिती बदला.
+        </p>
+
+        <form id="addProductForm" onsubmit="addNewProduct(event)" style="background:#f9fbf8;border:1px solid var(--border);padding:12px;border-radius:10px;margin-bottom:16px;">
+          <div style="font-weight:800;margin-bottom:8px;color:var(--primary-dark);">➕ नवीन वस्तू / शेतमाल जोडा</div>
+          <div class="filter-grid">
+            <div>
+              <label>वस्तूचे नाव *</label>
+              <input type="text" id="npName" placeholder="उदा. ताजी कोथिंबीर (जुडी)" required />
+            </div>
+            <div>
+              <label>दुकानाचे नाव *</label>
+              <input type="text" id="npShop" placeholder="उदा. सटाणा किसान स्टोअर्स" required />
+            </div>
+            <div>
+              <label>विभाग</label>
+              <select id="npCat">
+                <option value="भाजीपाला व शेतमाल">भाजीपाला व शेतमाल</option>
+                <option value="किराणा व धान्य">किराणा व धान्य</option>
+                <option value="कपडे">कपडे</option>
+                <option value="इलेक्ट्रॉनिक्स">इलेक्ट्रॉनिक्स</option>
+                <option value="स्थानिक सेवा">स्थानिक सेवा</option>
+              </select>
+            </div>
+            <div>
+              <label>बाजार / गाव</label>
+              <select id="npMarket">
+                <option value="पाटणे">पाटणे</option>
+                <option value="सटाणा">सटाणा</option>
+                <option value="मालेगाव">मालेगाव</option>
+                <option value="देवळा">देवळा</option>
+                <option value="कळवण">कळवण</option>
+              </select>
+            </div>
+            <div>
+              <label>विक्री किंमत (₹) *</label>
+              <input type="number" id="npPrice" min="1" placeholder="उदा. 40" required />
+            </div>
+            <div>
+              <label>MRP (₹) *</label>
+              <input type="number" id="npMrp" min="1" placeholder="उदा. 50" required />
+            </div>
+            <div>
+              <label>बाजार भाव नोंद</label>
+              <input type="text" id="npMarketRate" placeholder="उदा. मंडी दर ₹35-₹42" />
+            </div>
+            <div>
+              <label>एकक (Unit)</label>
+              <input type="text" id="npUnit" value="1 नग / किलो" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">वस्तू यादीत जोडा</button>
+        </form>
+
+        <div class="card-title" style="margin-bottom:8px;">📦 दुकानदार ऑर्डर डिलिव्हरी यादी</div>
+        <div id="shopOrdersList" style="margin-bottom:16px;"></div>
+
+        <div class="card-title" style="margin-bottom:8px;">📋 उपलब्ध वस्तू नियंत्रण</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>वस्तू</th>
+                <th>दुकान / गाव</th>
+                <th>विक्री / MRP</th>
+                <th>बाजार भाव</th>
+                <th>स्थिती</th>
+                <th>क्रिया</th>
+              </tr>
+            </thead>
+            <tbody id="shopProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN SECTION (KUMAR) ================= -->
+    <section id="sec-admin" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👨‍🌾 ॲडमिन पॅनेल — शेतकरी मालक: कुमार</div>
+        </div>
+        <div class="kpi-grid" id="adminKpiGrid"></div>
+
+        <div class="subtabs">
+          <button class="subtab-btn active" data-atab="overview" onclick="switchAdminTab('overview')">ऑर्डर्स व समन्वय</button>
+          <button class="subtab-btn" data-atab="kyc" onclick="switchAdminTab('kyc')">KYC मंजुरी</button>
+          <button class="subtab-btn" data-atab="exports" onclick="switchAdminTab('exports')">🌍 शेतमाल निर्यात/पाठवणी</button>
+          <button class="subtab-btn" data-atab="fees" onclick="switchAdminTab('fees')">भविष्यातील कमिशन / चार्ज धोरण</button>
+        </div>
+
+        <div id="atab-overview">
+          <div class="card-title" style="margin-bottom:8px;">सर्व ग्राहकांच्या ऑर्डर्स (समन्वय: कुमार • डिलिव्हरी: दुकानदार)</div>
+          <div id="adminOrdersList"></div>
+        </div>
+
+        <div id="atab-kyc" style="display:none;">
+          <div class="card-title" style="margin-bottom:8px;">वापरकर्ता KYC पडताळणी</div>
+          <div id="adminKycList"></div>
+        </div>
+
+        <div id="atab-exports" style="display:none;">
+          <div class="card-title" style="margin-bottom:8px;">स्थानिक, देशांतर्गत व जागतिक शेतमाल पाठवणी</div>
+          <div id="adminExportsList"></div>
+        </div>
+
+        <div id="atab-fees" style="display:none;">
+          <div class="card-title" style="margin-bottom:8px;">भविष्यात ॲपचा वापर वाढल्यावर चार्ज / कमिशन सेटिंग्ज</div>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+            सुरुवातीला कसमादे परिसरात ॲपचा वापर व विश्वास वाढवल्यानंतर पुढे स्कोप वाढल्यावर तुम्ही दुकानदारांकडून किंवा व्यवहारांवर ठरवलेला चार्ज/कमिशन लागू करू शकता.
+          </p>
+          <div class="filter-grid">
+            <div>
+              <label>सध्याचे शुल्क धोरण</label>
+              <select id="feeModeSelect" onchange="saveFeeSettings()">
+                <option value="FREE_INTRO">सुरुवातीचा टप्पा — मोफत / ओळख (०%)</option>
+                <option value="COMMISSION_PCT">प्रत्येक ऑर्डरवर टक्के कमिशन</option>
+                <option value="FLAT_ORDER">प्रत्येक ऑर्डरवर ठराविक रक्कम (₹)</option>
+                <option value="MONTHLY_SHOP">दुकानदारांसाठी मासिक प्लॅन (₹/महिना)</option>
+              </select>
+            </div>
+            <div>
+              <label>कमिशन / चार्ज दर (टक्के किंवा ₹)</label>
+              <input type="number" id="feeRateInput" min="0" max="10000" step="0.5" onchange="saveFeeSettings()" />
+            </div>
+          </div>
+          <div id="feePolicySummary" class="summary-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cart & COD Checkout Modal -->
+  <div id="cartModal" class="modal-backdrop" onclick="if(event.target===this)closeCartModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="card-title">🛒 तुमची कार्ट व COD ऑर्डर</div>
+        <button class="close-x" onclick="closeCartModal()">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <form id="checkoutForm" onsubmit="placeCodOrder(event)" style="margin-top:12px;">
+        <div class="filter-grid" style="margin-bottom:10px;">
+          <div>
+            <label>ग्राहकाचे नाव *</label>
+            <input type="text" id="chkName" required />
+          </div>
+          <div>
+            <label>मोबाईल नंबर *</label>
+            <input type="text" id="chkPhone" required />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>डिलिव्हरी पत्ता (गाव/बाजार व तपशील) *</label>
+          <input type="text" id="chkAddress" placeholder="उदा. पाटणे मुख्य रस्ता, सटाणा तालुका" required />
+        </div>
+        <div class="note-box" style="margin-bottom:10px;">
+          <strong>पेमेंट व डिलिव्हरी:</strong> सध्या <strong>Cash on Delivery (COD)</strong> उपलब्ध आहे. ऑर्डरचा समन्वय <strong>कुमार</strong> करतील आणि संबंधित <strong>दुकानदार</strong> डिलिव्हरी पोहोचवतील.
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;">
+          ✅ COD ऑर्डर निश्चित करा
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this)closeDetailModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="card-title" id="detailTitle">वस्तूचा तपशील</div>
+        <button class="close-x" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "kasmade_market_state_v2";
+
+    const defaultMarketRates = [
+      { id: "r1", crop: "कांदा (लाल / उन्हाळी)", market: "सटाणा", rate: 2450, unit: "क्विंटल", delta: 120 },
+      { id: "r2", crop: "कांदा (पाटणे बाजार)", market: "पाटणे", rate: 2380, unit: "क्विंटल", delta: 80 },
+      { id: "r3", crop: "सटाणा द्राक्षे (ग्रेड A)", market: "सटाणा", rate: 8200, unit: "क्विंटल", delta: 250 },
+      { id: "r4", crop: "डाळिंब (भगवा)", market: "मालेगाव", rate: 10500, unit: "क्विंटल", delta: -150 },
+      { id: "r5", crop: "टोमॅटो (क्रेट)", market: "देवळा", rate: 640, unit: "क्रेट (20kg)", delta: 40 },
+      { id: "r6", crop: "मका / बाजरी", market: "कळवण", rate: 2290, unit: "क्विंटल", delta: 0 },
+      { id: "r7", crop: "हिरवी मिरची", market: "पाटणे", rate: 3100, unit: "क्विंटल", delta: 90 },
+      { id: "r8", crop: "कापूस (मध्यम धागा)", market: "मालेगाव", rate: 7150, unit: "क्विंटल", delta: 50 }
+    ];
+
+    const defaultProducts = [
+      {
+        id: "p1",
+        name: "पाटणे-सटाणा ताजा लाल कांदा (५ किलो पिशवी)",
+        shop: "कसमादे शेतकरी थेट स्टोअर",
+        category: "भाजीपाला व शेतमाल",
+        market: "पाटणे",
+        price: 130,
+        mrp: 165,
+        marketRateText: "मंडी भाव: ₹24/किलो (सटाणा/पाटणे)",
+        unit: "5 किलो पिशवी",
+        enabled: true,
+        desc: "शेतातून थेट निवडलेला, सुकवलेला व प्रतवारी केलेला लाल कांदा."
+      },
+      {
+        id: "p2",
+        name: "सटाणा गोड द्राक्षे (२ किलो बॉक्स)",
+        shop: "सटाणा द्राक्ष बागायतदार केंद्र",
+        category: "भाजीपाला व शेतमाल",
+        market: "सटाणा",
+        price: 175,
+        mrp: 220,
+        marketRateText: "बाजार भाव: ₹80-₹90/किलो",
+        unit: "2 किलो बॉक्स",
+        enabled: true,
+        desc: "ताजी तोडलेली, गोड व कुरकुरीत द्राक्षे."
+      },
+      {
+        id: "p3",
+        name: "मालेगाव भगवा डाळिंब (२ किलो)",
+        shop: "मालेगाव फळ व शेतमाल केंद्र",
+        category: "भाजीपाला व शेतमाल",
+        market: "मालेगाव",
+        price: 220,
+        mrp: 270,
+        marketRateText: "बाजार भाव: ₹105/किलो",
+        unit: "2 किलो",
+        enabled: true,
+        desc: "लालभडक दाणे व गोड चवीचे निवडक डाळिंब."
+      },
+      {
+        id: "p4",
+        name: "गावरान बाजरी (५ किलो)",
+        shop: "देवळा धान्य भांडार",
+        category: "किराणा व धान्य",
+        market: "देवळा",
+        price: 195,
+        mrp: 235,
+        marketRateText: "बाजार भाव: ₹36-₹40/किलो",
+        unit: "5 किलो",
+        enabled: true,
+        desc: "स्वच्छ साफ केलेली गावरान बाजरी, भाकरीसाठी उत्तम."
+      },
+      {
+        id: "p5",
+        name: "सेंद्रिय गूळ ढेप (१ किलो)",
+        shop: "कळवण गुऱ्हाळ व किराणा",
+        category: "किराणा व धान्य",
+        market: "कळवण",
+        price: 68,
+        mrp: 85,
+        marketRateText: "बाजार भाव: ₹62-₹70/किलो",
+        unit: "1 किलो",
+        enabled: true,
+        desc: "केमिकलमुक्त नैसर्गिक चवीचा गूळ."
+      },
+      {
+        id: "p6",
+        name: "सुती अंगोछा / शेती कामासाठी गमछा",
+        shop: "पाटणे वस्त्र भांडार",
+        category: "कपडे",
+        market: "पाटणे",
+        price: 120,
+        mrp: 150,
+        marketRateText: "स्थानिक बाजार दर: ₹115-₹140",
+        unit: "1 नग",
+        enabled: true,
+        desc: "घाम शोषून घेणारे मजबूत सुती कापड."
+      },
+      {
+        id: "p7",
+        name: "रिचार्जेबल सोलर टॉर्च / शेती लाईट",
+        shop: "सटाणा इलेक्ट्रॉनिक्स",
+        category: "इलेक्ट्रॉनिक्स",
+        market: "सटाणा",
+        price: 490,
+        mrp: 650,
+        marketRateText: "बाजार भाव: ₹480-₹620",
+        unit: "1 नग",
+        enabled: true,
+        desc: "रात्री शेतातील कामासाठी व वीज गेल्यावर उपयुक्त एलईडी लाईट."
+      },
+      {
+        id: "p8",
+        name: "ठिबक / फवारणी पंप सर्व्हिस व स्पेअर",
+        shop: "मालेगाव कृषी सेवा",
+        category: "स्थानिक सेवा",
+        market: "मालेगाव",
+        price: 250,
+        mrp: 320,
+        marketRateText: "स्थानिक सेवा दर: ₹240-₹300",
+        unit: "1 सेवा",
+        enabled: true,
+        desc: "पाटणे, सटाणा व मालेगाव परिसरात पंप दुरुस्ती व सुटे भाग."
+      }
+    ];
+
+    function createInitialState() {
+      return {
+        rates: JSON.parse(JSON.stringify(defaultMarketRates)),
+        liveLogs: [
+          "आजचे सुरुवातीचे बाजार भाव पाटणे, सटाणा, मालेगाव, देवळा व कळवण साठी नोंदवले आहेत."
+        ],
+        products: JSON.parse(JSON.stringify(defaultProducts)),
+        cart: [],
+        orders: [
+          {
+            id: "KM-1001",
+            customerName: "संतोष जाधव",
+            phone: "9823011223",
+            address: "पाटणे मुख्य बाजार, सटाणा",
+            items: [
+              { id: "p1", name: "पाटणे-सटाणा ताजा लाल कांदा (५ किलो पिशवी)", shop: "कसमादे शेतकरी थेट स्टोअर", price: 130, qty: 2 }
+            ],
+            total: 260,
+            status: "दुकानदाराकडून रवाना",
+            coordinator: "कुमार (शेतकरी मालक)",
+            deliveryBy: "कसमादे शेतकरी थेट स्टोअर"
+          }
+        ],
+        profile: {
+          name: "शेतकरी मित्र वापरकर्ता",
+          phone: "98XXXXXXXX",
+          village: "पाटणे",
+          address: "पाटणे, ता. सटाणा, जि. नाशिक",
+          avatar: "👨‍🌾",
+          avatarDataUrl: "",
+          kycDocType: "७/१२ उतारा / शेतकरी ओळख",
+          kycDocNum: "KM-712-409",
+          kycDocFileName: "farmer_7_12_sample.jpg",
+          kycStatus: "PENDING"
+        },
+        exports: [
+          {
+            id: "EXP-201",
+            crop: "सटाणा द्राक्षे (ग्रेड A)",
+            weightKg: 120,
+            scope: "GLOBAL",
+            mode: "एअर कार्गो / एक्सप्रेस निर्यात",
+            country: "UAE (दुबई)",
+            cityZip: "Dubai Cargo Hub",
+            senderName: "कुमार व स्थानिक गट",
+            receiverName: "Al Noor Fresh Imports",
+            address: "Dubai International Cargo Gate 4",
+            produceEst: 10200,
+            shippingEst: 16800,
+            totalEst: 27000,
+            status: "तयार होत आहे"
+          }
+        ],
+        feePolicy: {
+          mode: "FREE_INTRO",
+          rate: 5
+        }
+      };
+    }
+
+    let state = loadState();
+    let autoLiveTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...createInitialState(), ...parsed };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage save failed", e);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function switchRole(role) {
+      document.querySelectorAll(".role-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.role === role);
+      });
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      document.getElementById("sec-" + role).classList.add("active");
+
+      if (role === "customer") {
+        renderAllCustomer();
+      } else if (role === "shopkeeper") {
+        renderShopkeeper();
+      } else if (role === "admin") {
+        renderAdmin();
+      }
+    }
+
+    function switchCustomerTab(tab) {
+      document.querySelectorAll("#sec-customer .subtab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.ctab === tab);
+      });
+      ["market", "export", "orders", "profile"].forEach((t) => {
+        document.getElementById("ctab-" + t).style.display = t === tab ? "block" : "none";
+      });
+      if (tab === "export") updateExportEstimate();
+      if (tab === "orders") renderCustomerOrders();
+      if (tab === "profile") renderProfileForm();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll("#sec-admin .subtab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.atab === tab);
+      });
+      ["overview", "kyc", "exports", "fees"].forEach((t) => {
+        document.getElementById("atab-" + t).style.display = t === tab ? "block" : "none";
+      });
+      if (tab === "overview") renderAdminOrders();
+      if (tab === "kyc") renderAdminKyc();
+      if (tab === "exports") renderAdminExports();
+      if (tab === "fees") renderFeeSettings();
+    }
+
+    /* Market Rates */
+    function renderMarketRates() {
+      const filterMarket = document.getElementById("rateMarketFilter").value;
+      const grid = document.getElementById("ratesGrid");
+      const list = filterMarket === "ALL" ? state.rates : state.rates.filter((r) => r.market === filterMarket);
+
+      grid.innerHTML = list.map((r) => {
+        let deltaHtml = `<span class="delta-flat">— बदल नाही</span>`;
+        if (r.delta > 0) deltaHtml = `<span class="delta-up">▲ +₹${r.delta}</span>`;
+        if (r.delta < 0) deltaHtml = `<span class="delta-down">▼ -₹${Math.abs(r.delta)}</span>`;
+        return `
+          <div class="rate-box">
+            <div class="rate-top">
+              <span>📍 ${r.market}</span>
+              ${deltaHtml}
+            </div>
+            <div class="rate-name">${r.crop}</div>
+            <div class="rate-val">₹${r.rate.toLocaleString("en-IN")} <span style="font-size:0.76rem;font-weight:600;color:var(--muted);">/ ${r.unit}</span></div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("liveLog").innerHTML = state.liveLogs
+        .slice(0, 6)
+        .map((line) => `<div>• ${line}</div>`)
+        .join("");
+    }
+
+    function refreshMarketRates(isAuto) {
+      const nowStr = new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      let changedCount = 0;
+      state.rates = state.rates.map((r) => {
+        const stepChoices = [-120, -60, 0, 50, 90, 140];
+        const step = stepChoices[Math.floor(Math.random() * stepChoices.length)];
+        const minRate = 300;
+        const nextRate = Math.max(minRate, r.rate + step);
+        if (step !== 0) changedCount++;
+        return { ...r, rate: nextRate, delta: step };
+      });
+      const prefix = isAuto ? "ऑटो-लाईव्ह" : "लाईव्ह अपडेट";
+      state.liveLogs.unshift(`${prefix} (${nowStr}): ${changedCount} दरांमध्ये बदल नोंदवला.`);
+      saveState();
+      renderMarketRates();
+      if (!isAuto) showToast("बाजार भाव लाईव्ह अपडेट झाले!");
+    }
+
+    function toggleAutoLive() {
+      const btn = document.getElementById("autoLiveBtn");
+      if (autoLiveTimer) {
+        clearInterval(autoLiveTimer);
+        autoLiveTimer = null;
+        btn.textContent = "⏱️ ऑटो-लाईव्ह: बंद";
+        showToast("ऑटो-लाईव्ह बंद केले.");
+      } else {
+        autoLiveTimer = setInterval(() => refreshMarketRates(true), 8000);
+        btn.textContent = "⏱️ ऑटो-लाईव्ह: चालू (8s)";
+        showToast("ऑटो-लाईव्ह सुरू केले.");
+      }
+    }
+
+    /* Catalog */
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const mkt = document.getElementById("marketFilter").value;
+
+      const items = state.products.filter((p) => {
+        if (!p.enabled) return false;
+        const matchCat = cat === "ALL" || p.category === cat;
+        const matchMkt = mkt === "ALL" || p.market === mkt;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.shop.toLowerCase().includes(q) || p.market.toLowerCase().includes(q);
+        return matchCat && matchMkt && matchQ;
+      });
+
+      document.getElementById("catalogCountLabel").textContent = `${items.length} वस्तू उपलब्ध`;
+      const grid = document.getElementById("catalogGrid");
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);">निवडलेल्या फिल्टरनुसार वस्तू आढळली नाही.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((p) => {
+        const saving = Math.max(0, p.mrp - p.price);
+        return `
+          <div class="product-card">
+            <div>
+              <div class="prod-tags">
+                <span class="tag">${p.category}</span>
+                <span class="tag tag-market">📍 ${p.market}</span>
+              </div>
+              <div class="prod-title">${p.name}</div>
+              <div class="prod-shop">🏪 दुकान: ${p.shop} • ${p.unit}</div>
+            </div>
+
+            <div class="price-box">
+              <div class="price-row-main">
+                <span class="sell-price">₹${p.price}</span>
+                <span class="mrp-strike">MRP ₹${p.mrp}</span>
+                ${saving > 0 ? `<span class="save-pill">₹${saving} बचत</span>` : ""}
+              </div>
+              <div class="market-rate-line">📊 <strong>बाजार भाव:</strong> ${p.marketRateText}</div>
+            </div>
+
+            <div class="prod-actions">
+              <button class="btn btn-sm" onclick="openDetailModal('${p.id}')">तपशील पाहा</button>
+              <button class="btn btn-primary btn-sm" onclick="addToCart('${p.id}')">+ कार्टमध्ये टाका</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(id) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      const saving = Math.max(0, p.mrp - p.price);
+      document.getElementById("detailTitle").textContent = p.name;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="prod-tags" style="margin-bottom:8px;">
+          <span class="tag">${p.category}</span>
+          <span class="tag tag-market">📍 बाजार/गाव: ${p.market}</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">🏪 दुकानदार: <strong>${p.shop}</strong> (${p.unit})</p>
+        <p style="font-size:0.9rem;margin-bottom:12px;">${p.desc}</p>
+        <div class="price-box" style="margin-bottom:14px;">
+          <div><strong>विक्री किंमत:</strong> <span class="sell-price">₹${p.price}</span> &nbsp;|&nbsp; <span class="mrp-strike">MRP ₹${p.mrp}</span> ${saving > 0 ? `<span class="save-pill">₹${saving} बचत</span>` : ""}</div>
+          <div class="market-rate-line">📊 <strong>बाजार भाव:</strong> ${p.marketRateText}</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">ऑर्डर समन्वय: <strong>कुमार (शेतकरी मालक)</strong> • डिलिव्हरी: <strong>${p.shop}</strong></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="addToCart('${p.id}');closeDetailModal();">
+          + कार्टमध्ये टाका
+        </button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    /* Cart & COD Checkout */
+    function addToCart(id) {
+      const p = state.products.find((x) => x.id === id && x.enabled);
+      if (!p) return;
+      const existing = state.cart.find((c) => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: p.id, name: p.name, shop: p.shop, market: p.market, price: p.price, qty: 1 });
+      }
+      saveState();
+      updateCartCount();
+      showToast(`"${p.name}" कार्टमध्ये जोडले.`);
+    }
+
+    function updateCartCount() {
+      const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function openCartModal() {
+      document.getElementById("chkName").value = state.profile.name || "";
+      document.getElementById("chkPhone").value = state.profile.phone || "";
+      document.getElementById("chkAddress").value = state.profile.address || "";
+      renderCartItems();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = state.cart.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      updateCartCount();
+      renderCartItems();
+    }
+
+    function renderCartItems() {
+      const wrap = document.getElementById("cartItemsContainer");
+      if (state.cart.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;padding:10px 0;">तुमची कार्ट रिकामी आहे.</p>`;
+        return;
+      }
+      const total = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      wrap.innerHTML = `
+        ${state.cart.map((c) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.86rem;">
+            <div>
+              <div style="font-weight:800;">${c.name}</div>
+              <div style="font-size:0.76rem;color:var(--muted);">दुकान: ${c.shop} • ₹${c.price} प्रत्येक</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn btn-sm" onclick="changeCartQty('${c.id}', -1)">-</button>
+              <strong>${c.qty}</strong>
+              <button type="button" class="btn btn-sm" onclick="changeCartQty('${c.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("")}
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1rem;margin-top:10px;color:var(--primary-dark);">
+          <span>एकूण रक्कम (COD):</span>
+          <span>₹${total.toLocaleString("en-IN")}</span>
+        </div>
+      `;
+    }
+
+    function placeCodOrder(e) {
+      e.preventDefault();
+      if (state.cart.length === 0) {
+        showToast("आधी कार्टमध्ये वस्तू टाका!");
+        return;
+      }
+      const total = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const shops = [...new Set(state.cart.map((c) => c.shop))].join(", ");
+      const order = {
+        id: "KM-" + Math.floor(1002 + Math.random() * 8990),
+        customerName: document.getElementById("chkName").value.trim(),
+        phone: document.getElementById("chkPhone").value.trim(),
+        address: document.getElementById("chkAddress").value.trim(),
+        items: JSON.parse(JSON.stringify(state.cart)),
+        total,
+        status: "नवीन ऑर्डर",
+        coordinator: "कुमार (शेतकरी मालक)",
+        deliveryBy: shops
+      };
+      state.orders.unshift(order);
+      state.cart = [];
+      saveState();
+      updateCartCount();
+      closeCartModal();
+      renderCustomerOrders();
+      showToast(`ऑर्डर ${order.id} नोंदवली गेली!`);
+      switchCustomerTab("orders");
+    }
+
+    function statusBadgeClass(st) {
+      if (st === "नवीन ऑर्डर" || st === "विनंती नोंदवली") return "st-new";
+      if (st === "तयार होत आहे") return "st-prep";
+      if (st === "दुकानदाराकडून रवाना" || st === "रवाना / निर्यात प्रक्रियेत") return "st-ship";
+      if (st === "पोहोचली" || st === "मंजूर") return "st-done";
+      if (st === "नाकारली") return "st-rej";
+      return "st-pend";
+    }
+
+    function renderCustomerOrders() {
+      const wrap = document.getElementById("customerOrdersList");
+      if (state.orders.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--muted);">अजून कोणतीही ऑर्डर नाही.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.orders.map((o) => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;background:#fcfdfb;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong>ऑर्डर #${o.id} — ₹${o.total.toLocaleString("en-IN")} (COD)</strong>
+            <span class="status-pill ${statusBadgeClass(o.status)}">${o.status}</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);">
+            ग्राहक: <strong>${o.customerName}</strong> (${o.phone}) • पत्ता: ${o.address}<br/>
+            समन्वय: <strong>${o.coordinator}</strong> • डिलिव्हरी: <strong>${o.deliveryBy}</strong>
+          </div>
+          <div style="margin-top:6px;font-size:0.84rem;">
+            ${o.items.map((it) => `• ${it.name} × ${it.qty} (₹${it.price * it.qty})`).join("<br/>")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* Profile & KYC */
+    function renderKycBadges() {
+      const st = state.profile.kycStatus;
+      const label = st === "APPROVED" ? "✅ KYC मंजूर" : st === "REJECTED" ? "❌ KYC नाकारली" : "⏳ KYC पडताळणी प्रतीक्षेत";
+      const cls = st === "APPROVED" ? "st-done" : st === "REJECTED" ? "st-rej" : "st-pend";
+      const html = `<span class="status-pill ${cls}">${label}</span>`;
+      document.getElementById("kycStatusBanner").innerHTML = html;
+      const pBadge = document.getElementById("profileKycBadge");
+      if (pBadge) pBadge.innerHTML = html;
+    }
+
+    function renderProfileForm() {
+      const p = state.profile;
+      document.getElementById("profName").value = p.name || "";
+      document.getElementById("profPhone").value = p.phone || "";
+      document.getElementById("profVillage").value = p.village || "पाटणे";
+      document.getElementById("profAddress").value = p.address || "";
+      document.getElementById("kycDocType").value = p.kycDocType || "आधार कार्ड (शेवटचे ४ अंक)";
+      document.getElementById("kycDocNum").value = p.kycDocNum || "";
+      document.getElementById("kycDocFileName").textContent = p.kycDocFileName ? `अपलोड केलेली प्रत: ${p.kycDocFileName}` : "";
+
+      const av = document.getElementById("avatarPreview");
+      if (p.avatarDataUrl) {
+        av.innerHTML = `<img src="${p.avatarDataUrl}" alt="फोटो" />`;
+      } else {
+        av.innerHTML = `<span>${p.avatar || "👨‍🌾"}</span>`;
+      }
+      renderKycBadges();
+    }
+
+    function setPresetAvatar(emoji) {
+      state.profile.avatar = emoji;
+      state.profile.avatarDataUrl = "";
+      saveState();
+      renderProfileForm();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.profile.avatarDataUrl = ev.target.result;
+        saveState();
+        renderProfileForm();
+        showToast("फोटो जोडला!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleKycDocUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.profile.kycDocFileName = file.name;
+      saveState();
+      renderProfileForm();
+      showToast(`"${file.name}" निवडली.`);
+    }
+
+    function saveProfileAndKyc() {
+      const name = document.getElementById("profName").value.trim();
+      const phone = document.getElementById("profPhone").value.trim();
+      const docNum = document.getElementById("kycDocNum").value.trim();
+      if (!name || !phone || !docNum) {
+        showToast("कृपया नाव, मोबाईल आणि KYC क्रमांक भरा.");
+        return;
+      }
+      state.profile.name = name;
+      state.profile.phone = phone;
+      state.profile.village = document.getElementById("profVillage").value;
+      state.profile.address = document.getElementById("profAddress").value.trim();
+      state.profile.kycDocType = document.getElementById("kycDocType").value;
+      state.profile.kycDocNum = docNum;
+      state.profile.kycStatus = "PENDING";
+      saveState();
+      renderProfileForm();
+      showToast("प्रोफाइल व KYC पडताळणीसाठी पाठवले!");
+    }
+
+    /* Export / Farm Produce Dispatch */
+    function toggleExportFields() {
+      const scope = document.getElementById("expScope").value;
+      document.getElementById("globalFields").style.display = scope === "GLOBAL" ? "block" : "none";
+    }
+
+    function getShippingRatePerKg(mode) {
+      if (mode.includes("स्थानिक")) return 6;
+      if (mode.includes("देशांतर्गत")) return 18;
+      if (mode.includes("एअर")) return 140;
+      return 75;
+    }
+
+    function updateExportEstimate() {
+      const cropSel = document.getElementById("expCrop");
+      if (!cropSel) return;
+      const cropRate = Number(cropSel.options[cropSel.selectedIndex].dataset.rate || 40);
+      const weight = Math.max(1, Number(document.getElementById("expWeight").value || 1));
+      const mode = document.getElementById("expMode").value;
+      const scope = document.getElementById("expScope").value;
+      const shipRate = getShippingRatePerKg(mode);
+
+      const produceEst = cropRate * weight;
+      const shippingEst = shipRate * weight;
+      const totalEst = produceEst + shippingEst;
+
+      const scopeLabel = scope === "GLOBAL" ? "जगभरात (आंतरराष्ट्रीय)" : scope === "DOMESTIC" ? "देशांतर्गत (भारत)" : "स्थानिक (कसमादे)";
+
+      document.getElementById("exportEstimateBox").innerHTML = `
+        <div><strong>व्याप्ती:</strong> ${scopeLabel} • <strong>वजन:</strong> ${weight} किलो</div>
+        <div>अंदाजे शेतमाल मूल्य: <strong>₹${produceEst.toLocaleString("en-IN")}</strong> + अंदाजे वाहतूक/निर्यात: <strong>₹${shippingEst.toLocaleString("en-IN")}</strong></div>
+        <div style="font-size:1rem;color:var(--primary-dark);margin-top:4px;">एकूण अंदाजे रक्कम: <strong>₹${totalEst.toLocaleString("en-IN")}</strong></div>
+      `;
+    }
+
+    function submitExportShipment(e) {
+      e.preventDefault();
+      const cropSel = document.getElementById("expCrop");
+      const crop = cropSel.value;
+      const cropRate = Number(cropSel.options[cropSel.selectedIndex].dataset.rate || 40);
+      const weightKg = Math.max(1, Number(document.getElementById("expWeight").value || 1));
+      const scope = document.getElementById("expScope").value;
+      const mode = document.getElementById("expMode").value;
+      const country = document.getElementById("expCountry").value.trim();
+      const cityZip = document.getElementById("expCityZip").value.trim();
+
+      if (scope === "GLOBAL" && (!country || !cityZip)) {
+        showToast("आंतरराष्ट्रीय पाठवणीसाठी देश आणि शहर/पोस्टल कोड भरा.");
+        return;
+      }
+
+      const produceEst = cropRate * weightKg;
+      const shippingEst = getShippingRatePerKg(mode) * weightKg;
+      const totalEst = produceEst + shippingEst;
+
+      const exp = {
+        id: "EXP-" + Math.floor(202 + Math.random() * 790),
+        crop,
+        weightKg,
+        scope,
+        mode,
+        country: scope === "GLOBAL" ? country : "भारत",
+        cityZip: scope === "GLOBAL" ? cityZip : "",
+        senderName: document.getElementById("expSenderName").value.trim(),
+        receiverName: document.getElementById("expReceiverName").value.trim(),
+        address: document.getElementById("expAddress").value.trim(),
+        produceEst,
+        shippingEst,
+        totalEst,
+        status: "विनंती नोंदवली"
+      };
+
+      state.exports.unshift(exp);
+      saveState();
+      renderExportList();
+      showToast(`शेतमाल पाठवणी ${exp.id} नोंदवली!`);
+    }
+
+    function renderExportList() {
+      const wrap = document.getElementById("exportList");
+      if (!wrap) return;
+      if (state.exports.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--muted);">अजून कोणतीही पाठवणी नोंदवलेली नाही.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.exports.map((ex) => {
+        const dest = ex.scope === "GLOBAL" ? `🌍 ${ex.country} (${ex.cityZip})` : ex.scope === "DOMESTIC" ? "🇮🇳 देशांतर्गत" : "📍 स्थानिक कसमादे";
+        return `
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fcfdfb;">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <strong>#${ex.id} — ${ex.crop} (${ex.weightKg} kg)</strong>
+              <span class="status-pill ${statusBadgeClass(ex.status)}">${ex.status}</span>
+            </div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">
+              ${dest} • माध्यम: <strong>${ex.mode}</strong><br/>
+              प्रेषक: ${ex.senderName} → प्राप्तकर्ता: ${ex.receiverName}<br/>
+              एकूण अंदाज: <strong>₹${ex.totalEst.toLocaleString("en-IN")}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Shopkeeper */
+    function addNewProduct(e) {
+      e.preventDefault();
+      const prod = {
+        id: "p" + Date.now(),
+        name: document.getElementById("npName").value.trim(),
+        shop: document.getElementById("npShop").value.trim(),
+        category: document.getElementById("npCat").value,
+        market: document.getElementById("npMarket").value,
+        price: Number(document.getElementById("npPrice").value),
+        mrp: Number(document.getElementById("npMrp").value),
+        marketRateText: document.getElementById("npMarketRate").value.trim() || "स्थानिक बाजारानुसार",
+        unit: document.getElementById("npUnit").value.trim() || "1 नग",
+        enabled: true,
+        desc: "दुकानदाराने जोडलेली नवीन वस्तू/शेतमाल."
+      };
+      state.products.unshift(prod);
+      saveState();
+      e.target.reset();
+      document.getElementById("npUnit").value = "1 नग / किलो";
+      renderShopkeeper();
+      renderCatalog();
+      showToast("नवीन वस्तू जोडली गेली!");
+    }
+
+    function toggleProductEnabled(id) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      p.enabled = !p.enabled;
+      saveState();
+      renderShopkeeper();
+      renderCatalog();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const o = state.orders.find((x) => x.id === orderId);
+      if (!o) return;
+      o.status = newStatus;
+      saveState();
+      renderShopkeeper();
+      renderAdmin();
+      renderCustomerOrders();
+      showToast(`ऑर्डर ${orderId} स्थिती: ${newStatus}`);
+    }
+
+    function renderShopkeeper() {
+      const shopOrdersWrap = document.getElementById("shopOrdersList");
+      shopOrdersWrap.innerHTML = state.orders.map((o) => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="font-size:0.84rem;">
+            <strong>#${o.id}</strong> — ${o.customerName} (${o.address}) • <strong>₹${o.total}</strong><br/>
+            <span style="color:var(--muted);">समन्वय: ${o.coordinator} • डिलिव्हरी: ${o.deliveryBy}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="status-pill ${statusBadgeClass(o.status)}">${o.status}</span>
+            <select style="width:auto;" onchange="updateOrderStatus('${o.id}', this.value)">
+              <option value="नवीन ऑर्डर" ${o.status === "नवीन ऑर्डर" ? "selected" : ""}>नवीन ऑर्डर</option>
+              <option value="तयार होत आहे" ${o.status === "तयार होत आहे" ? "selected" : ""}>तयार होत आहे</option>
+              <option value="दुकानदाराकडून रवाना" ${o.status === "दुकानदाराकडून रवाना" ? "selected" : ""}>दुकानदाराकडून रवाना</option>
+              <option value="पोहोचली" ${o.status === "पोहोचली" ? "selected" : ""}>पोहोचली</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+
+      const tbody = document.getElementById("shopProductsTable");
+      tbody.innerHTML = state.products.map((p) => `
+        <tr>
+          <td><strong>${p.name}</strong><br/><span style="font-size:0.76rem;color:var(--muted);">${p.category}</span></td>
+          <td>${p.shop}<br/><span style="font-size:0.76rem;color:var(--muted);">📍 ${p.market}</span></td>
+          <td><strong>₹${p.price}</strong> / <span style="text-decoration:line-through;color:var(--muted);">₹${p.mrp}</span></td>
+          <td>${p.marketRateText}</td>
+          <td><span class="status-pill ${p.enabled ? "st-done" : "st-rej"}">${p.enabled ? "सुरू" : "बंद"}</span></td>
+          <td><button class="btn btn-sm" onclick="toggleProductEnabled('${p.id}')">${p.enabled ? "बंद करा" : "सुरू करा"}</button></td>
+        </tr>
+      `).join("");
+    }
+
+    /* Admin (Kumar) */
+    function renderAdmin() {
+      const totalSales = state.orders.reduce((s, o) => s + o.total, 0);
+      const totalExports = state.exports.reduce((s, ex) => s + ex.totalEst, 0);
+      const kycSt = state.profile.kycStatus === "APPROVED" ? "मंजूर" : state.profile.kycStatus === "REJECTED" ? "नाकारली" : "प्रतीक्षेत";
+
+      document.getElementById("adminKpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">एकूण ऑर्डर विक्री (COD)</div>
+          <div class="kpi-val">₹${totalSales.toLocaleString("en-IN")}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">एकूण ऑर्डर्स</div>
+          <div class="kpi-val">${state.orders.length}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">शेतमाल पाठवणी अंदाज</div>
+          <div class="kpi-val">₹${totalExports.toLocaleString("en-IN")}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">वापरकर्ता KYC स्थिती</div>
+          <div class="kpi-val" style="font-size:1.05rem;">${kycSt}</div>
+        </div>
+      `;
+
+      renderAdminOrders();
+      renderAdminKyc();
+      renderAdminExports();
+      renderFeeSettings();
+    }
+
+    function renderAdminOrders() {
+      const wrap = document.getElementById("adminOrdersList");
+      wrap.innerHTML = state.orders.map((o) => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="font-size:0.84rem;">
+            <strong>#${o.id}</strong> — ${o.customerName} (${o.phone}) • <strong>₹${o.total}</strong><br/>
+            <span style="color:var(--muted);">पत्ता: ${o.address} • डिलिव्हरी: ${o.deliveryBy}</span>
+          </div>
+          <span class="status-pill ${statusBadgeClass(o.status)}">${o.status}</span>
+        </div>
+      `).join("");
+    }
+
+    function setKycDecision(decision) {
+      state.profile.kycStatus = decision;
+      saveState();
+      renderKycBadges();
+      renderAdmin();
+      showToast(decision === "APPROVED" ? "KYC मंजूर केले!" : "KYC नाकारले.");
+    }
+
+    function renderAdminKyc() {
+      const p = state.profile;
+      const avHtml = p.avatarDataUrl
+        ? `<img src="${p.avatarDataUrl}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;" />`
+        : `<div style="width:64px;height:64px;border-radius:50%;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">${p.avatar || "👨‍🌾"}</div>`;
+
+      document.getElementById("adminKycList").innerHTML = `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            ${avHtml}
+            <div style="font-size:0.85rem;">
+              <strong>${p.name}</strong> (${p.phone}) • गाव: ${p.village}<br/>
+              कागदपत्र: <strong>${p.kycDocType}</strong> — <code>${p.kycDocNum}</code><br/>
+              फाइल: ${p.kycDocFileName || "नाही"} • <span class="status-pill ${statusBadgeClass(p.kycDocNum ? (p.kycStatus === "APPROVED" ? "मंजूर" : p.kycStatus === "REJECTED" ? "नाकारली" : "प्रतीक्षेत") : "प्रतीक्षेत")}">${p.kycStatus}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-success btn-sm" onclick="setKycDecision('APPROVED')">✅ मंजूर करा</button>
+            <button class="btn btn-danger btn-sm" onclick="setKycDecision('REJECTED')">❌ नाकारणे</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateExportStatus(expId, st) {
+      const ex = state.exports.find((x) => x.id === expId);
+      if (!ex) return;
+      ex.status = st;
+      saveState();
+      renderExportList();
+      renderAdminExports();
+      showToast(`पाठवणी ${expId} स्थिती: ${st}`);
+    }
+
+    function renderAdminExports() {
+      const wrap = document.getElementById("adminExportsList");
+      wrap.innerHTML = state.exports.map((ex) => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="font-size:0.84rem;">
+            <strong>#${ex.id}</strong> — ${ex.crop} (${ex.weightKg} kg) • <strong>₹${ex.totalEst.toLocaleString("en-IN")}</strong><br/>
+            <span style="color:var(--muted);">गंतव्य: ${ex.country} ${ex.cityZip} • माध्यम: ${ex.mode} • प्राप्तकर्ता: ${ex.receiverName}</span>
+          </div>
+          <select style="width:auto;" onchange="updateExportStatus('${ex.id}', this.value)">
+            <option value="विनंती नोंदवली" ${ex.status === "विनंती नोंदवली" ? "selected" : ""}>विनंती नोंदवली</option>
+            <option value="तयार होत आहे" ${ex.status === "तयार होत आहे" ? "selected" : ""}>तयार होत आहे</option>
+            <option value="रवाना / निर्यात प्रक्रियेत" ${ex.status === "रवाना / निर्यात प्रक्रियेत" ? "selected" : ""}>रवाना / निर्यात प्रक्रियेत</option>
+            <option value="मंजूर" ${ex.status === "मंजूर" ? "selected" : ""}>मंजूर</option>
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function renderFeeSettings() {
+      document.getElementById("feeModeSelect").value = state.feePolicy.mode;
+      document.getElementById("feeRateInput").value = state.feePolicy.rate;
+      const mode = state.feePolicy.mode;
+      const rate = state.feePolicy.rate;
+      let text = "सध्या सुरुवातीच्या काळात वापर व ओळख वाढवण्यासाठी ०% / मोफत धोरण लागू आहे.";
+      if (mode === "COMMISSION_PCT") text = `पुढील टप्प्यासाठी प्रत्येक ऑर्डरवर ${rate}% कमिशन ठरवले आहे.`;
+      if (mode === "FLAT_ORDER") text = `पुढील टप्प्यासाठी प्रत्येक ऑर्डरवर ₹${rate} ठराविक शुल्क ठरवले आहे.`;
+      if (mode === "MONTHLY_SHOP") text = `पुढील टप्प्यासाठी दुकानदारांसाठी ₹${rate}/महिना प्लॅन ठरवला आहे.`;
+      document.getElementById("feePolicySummary").textContent = text;
+    }
+
+    function saveFeeSettings() {
+      state.feePolicy.mode = document.getElementById("feeModeSelect").value;
+      state.feePolicy.rate = Number(document.getElementById("feeRateInput").value || 0);
+      saveState();
+      renderFeeSettings();
+      showToast("भविष्यातील शुल्क धोरण सेव्ह केले.");
+    }
+
+    function renderAllCustomer() {
+      renderKycBadges();
+      renderMarketRates();
+      renderCatalog();
+      renderExportList();
+      renderCustomerOrders();
+      renderProfileForm();
+      updateCartCount();
+    }
+
+    document.getElementById("expSenderName").value = state.profile.name || "";
+    renderAllCustomer();
+  </script>
+</body>
+</html>
