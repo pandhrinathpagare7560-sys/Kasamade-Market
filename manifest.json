@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Kasamade-Market",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Kasamade",
+  "start_url": "./",
+  "theme_color": "#ffffff",
+  "description": "Shetkari-Malak and Bajar-Bhav"
+}
